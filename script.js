@@ -11,11 +11,9 @@ buttons.forEach((button) => {
     button.addEventListener("click", () => {
 
         const value = button.textContent;
-
-        // Number buttons
+        
         if (value >= "0" && value <= "9") {
 
-            // If operator is not selected yet
             if (operator === "") {
                 firstNum += value;
             } 
@@ -27,8 +25,6 @@ buttons.forEach((button) => {
             screen.value = firstNum + " " + operator + " " + secondNum;
         }
 
-
-        // Decimal button
         if (value === ".") {
 
             if (operator === "") {
@@ -40,16 +36,8 @@ buttons.forEach((button) => {
             screen.value = firstNum + " " + operator + " " + secondNum;
         }
 
+        if (value === "+" || value === "-" || value === "*" || value === "/") {
 
-        // Operator buttons
-        if (
-            value === "+" ||
-            value === "-" ||
-            value === "*" ||
-            value === "/"
-        ) {
-
-            // Only allow operator after first number
             if (firstNum !== "") {
 
                 operator = value;
@@ -58,8 +46,6 @@ buttons.forEach((button) => {
             }
         }
 
-
-        // Equal button
         if (value === "=") {
 
             if (
@@ -87,16 +73,13 @@ buttons.forEach((button) => {
                 }
 
                 screen.value = result;
-
-                // Reset calculator values
+                
                 firstNum = "";
                 operator = "";
                 secondNum = "";
             }
         }
 
-
-        // Clear button
         if (value === "C") {
 
             firstNum = "";
